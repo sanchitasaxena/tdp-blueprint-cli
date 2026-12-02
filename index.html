@@ -176,7 +176,6 @@
       let tagCount = 0;
       let variableIndex = 0;
       let blueprint;
-      let isProcessing = false;
 
       function appendLine(text = "", style = "") {
         const line = document.createElement("div");
@@ -206,19 +205,15 @@
       }
 
       function submit() {
-        if (!activePrompt || input.disabled || isProcessing) return;
+        if (!activePrompt || input.disabled) return;
         const typed = input.value.trim();
         const answer = typed || activePrompt.defaultValue || "";
         const handler = activePrompt.handler;
-        isProcessing = true;
         echoPrompt(answer);
+        activePrompt = null;
         input.value = "";
         input.disabled = true;
         handler(typed, answer);
-        setTimeout(() => {
-          isProcessing = false;
-          input.disabled = false;
-        }, 100);
       }
 
       function beginShell() {
